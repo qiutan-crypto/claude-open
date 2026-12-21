@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>打开 Claude Project</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6F7F9;color:#1B2230;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{background:#fff;border:1px solid #E3E6EB;border-radius:14px;padding:28px;max-width:460px;width:calc(100% - 32px);box-sizing:border-box}
+h1{margin:0 0 6px;font-size:20px}
+p{margin:6px 0;color:#5B6474;font-size:14px}
+a.go{display:inline-flex;align-items:center;height:44px;padding:0 18px;margin-top:14px;border-radius:10px;background:#2457D6;color:#fff;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1 id="t">正在打开 Claude Desktop…</h1>
+<p id="m">第一次 Chrome 会问“要打开 Claude 吗”：勾选“始终允许”，再点“打开”。</p>
+<a class="go" id="go" href="#">在 Claude Desktop 打开 Project</a>
+<p>打开后可以关掉这个标签。</p>
+</main>
+<script>
+(function () {
+  var m = (location.hash + " " + location.search).match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);
+  var go = document.getElementById("go");
+  if (!m) {
+    document.getElementById("t").textContent = "链接里没有 Project ID";
+    document.getElementById("m").textContent = "请从客户邮件台的按钮打开。";
+    go.remove();
+    return;
+  }
+  var url = "claude://claude.ai/project/" + m[1].toLowerCase();
+  go.href = url;
+  location.href = url;
+})();
+</script>
+</body>
+</html>
